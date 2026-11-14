@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Photo Booth</title>
+    <meta name="description" content="A walk-up photo booth. Pick a layout, pose for the countdown and take home a 300 DPI photo strip.">
+    <meta name="theme-color" content="#E4E3DE">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23121212'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23F4F3EF' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23D8232A'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/confetti.browser.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body data-state="attract">
+    <!-- Icon sprite: Tabler Icons (MIT), outline set, drawn at 1.5px stroke -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M17 7l-10 10"/><path d="M8 7l9 0l0 9"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5l0 14"/><path d="M18 13l-6 6"/><path d="M6 13l6 6"/></symbol>
+        <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12l14 0"/><path d="M5 12l6 6"/><path d="M5 12l6 -6"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2 -2a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1a2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2"/><path d="M9 13a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></symbol>
+        <symbol id="i-photo-up" viewBox="0 0 24 24"><path d="M15 8h.01"/><path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5"/><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5"/><path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526"/><path d="M19 22v-6"/><path d="M22 19l-3 -3l-3 3"/></symbol>
+        <symbol id="i-volume" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></symbol>
+        <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M15 8a5 5 0 0 1 1.912 4.934m-1.377 2.602a5 5 0 0 1 -.535 .464"/><path d="M17.7 5a9 9 0 0 1 2.362 11.086m-1.676 2.299a9 9 0 0 1 -.686 .615"/><path d="M9.069 5.054l.431 -.554a.8 .8 0 0 1 1.5 .5v2m0 4v8a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l1.294 -1.664"/><path d="M3 3l18 18"/></symbol>
+        <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M4 8v-2a2 2 0 0 1 2 -2h2"/><path d="M4 16v2a2 2 0 0 0 2 2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M16 20h2a2 2 0 0 0 2 -2v-2"/></symbol>
+        <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M15 19v-2a2 2 0 0 1 2 -2h2"/><path d="M15 5v2a2 2 0 0 0 2 2h2"/><path d="M5 15h2a2 2 0 0 1 2 2v2"/><path d="M5 9h2a2 2 0 0 0 2 -2v-2"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12 6a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 6l8 0"/><path d="M16 6l4 0"/><path d="M6 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 12l2 0"/><path d="M10 12l10 0"/><path d="M15 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M4 18l11 0"/><path d="M19 18l1 0"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2"/><path d="M7 11l5 5l5 -5"/><path d="M12 4l0 12"/></symbol>
+        <symbol id="i-printer" viewBox="0 0 24 24"><path d="M17 17h2a2 2 0 0 0 2 -2v-4a2 2 0 0 0 -2 -2h-14a2 2 0 0 0 -2 2v4a2 2 0 0 0 2 2h2"/><path d="M17 9v-4a2 2 0 0 0 -2 -2h-6a2 2 0 0 0 -2 2v4"/><path d="M7 15a2 2 0 0 1 2 -2h6a2 2 0 0 1 2 2v4a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2l0 -4"/></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><path d="M8 9h-1a2 2 0 0 0 -2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-8a2 2 0 0 0 -2 -2h-1"/><path d="M12 14v-11"/><path d="M9 6l3 -3l3 3"/></symbol>
+        <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10"/></symbol>
+        <symbol id="i-layout" viewBox="0 0 24 24"><path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/><path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar" aria-label="Photo Booth">
+        <div class="brand">
+            <span class="brand__mark" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></span>
+            <span class="brand__name">Photo Booth</span>
+            <span class="brand__event" id="brand-event" hidden></span>
+        </div>
+        <div class="topbar__tools">
+            <button type="button" class="icon-btn" id="sound-btn" aria-pressed="true" aria-label="Sound on">
+                <svg class="icon" aria-hidden="true"><use href="#i-volume"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="fullscreen-btn" aria-label="Enter full screen" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg>
+            </button>
+            <button type="button" class="icon-btn" id="settings-btn" aria-label="Settings" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+        <!-- Attract: shown to people walking up. A booth front: lens, screen, light bar. -->
+        <section class="screen attract" id="screen-attract" aria-labelledby="attract-title">
+            <div class="face">
+                <span class="face__led" aria-hidden="true"></span>
+
+                <h1 class="face__sign" id="attract-title" tabindex="-1" data-reveal style="--i:0">
+                    <span class="sign">Look</span>
+                    <span class="lens" aria-hidden="true"><span class="lens__glass"></span></span>
+                    <span class="sign">Here</span>
+                </h1>
+
+                <div class="monitor" data-reveal style="--i:1">
+                    <div class="monitor__glass">
+                        <p class="mon__tag" id="attract-event"></p>
+                        <div class="mon__copy">
+                            <p class="mon__title">Step in.<br>Strike a <em>pose.</em></p>
+                            <p class="mon__lede">Choose a layout, hold still for the countdown and take your strip home tonight.</p>
+                        </div>
+                        <div class="mon__strip attract__reel" id="attract-reel" aria-hidden="true">
+                            <div class="reel__col reel__col--a" id="reel-a"></div>
+                            <div class="reel__col reel__col--b" id="reel-b"></div>
+                            <div class="reel__col reel__col--c" id="reel-c"></div>
+                        </div>
+                        <p class="mon__step" aria-hidden="true"><b>1</b>/3 <span>Layout &middot; Shoot &middot; Print</span></p>
+                        <p class="mon__next" aria-hidden="true">Next &rsaquo;</p>
+                    </div>
+                </div>
+
+                <div class="face__deck" data-reveal style="--i:2">
+                    <button type="button" class="start" id="start-btn">
+                        <span class="start__dot" aria-hidden="true"></span>
+                        <span class="start__label">Tap to start</span>
+                        <svg class="icon start__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+                    </button>
+                    <p class="deck__meta" aria-hidden="true">300 DPI &middot; Prints in seconds</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layout picker -->
+        <section class="screen layout" id="screen-layout" aria-labelledby="layout-title" hidden>
+            <div class="layout__main">
+                <div class="layout__intro" data-reveal style="--i:0">
+                    <h2 class="display display--md" id="layout-title" tabindex="-1">Choose your layout</h2>
+                    <p class="muted">Every layout prints at 300 DPI. You can change the finish after you shoot.</p>
+                </div>
+                <div class="template-grid" id="template-list" role="radiogroup" aria-labelledby="layout-title" data-reveal style="--i:1"></div>
+            </div>
+            <aside class="layout__aside" aria-label="Preview and finish">
+                <div class="bezel layout__preview" data-reveal style="--i:2">
+                    <div class="bezel__core preview-core">
+                        <div class="preview-frame" id="layout-frame">
+                            <canvas id="layout-canvas" role="img" aria-label="Preview of the selected layout"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <fieldset class="chip-field" data-reveal style="--i:3">
+                    <legend class="field-label">Finish</legend>
+                    <div class="theme-list" id="layout-theme-list"></div>
+                </fieldset>
+                <div class="layout__actions" data-reveal style="--i:4">
+                    <button type="button" class="btn btn--ghost" id="layout-back">
+                        <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+                        <span>Back</span>
+                    </button>
+                    <button type="button" class="btn btn--primary" id="layout-continue">
+                        <span>Continue</span>
+                        <span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+                    </button>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Booth: ready, countdown, pose, review -->
+        <section class="screen booth" id="screen-booth" aria-labelledby="booth-title" hidden>
+            <div class="bezel booth__stage" data-reveal style="--i:0">
+                <div class="bezel__core stage" id="stage" data-filter="natural">
+                    <video id="webcam" autoplay playsinline webkit-playsinline muted aria-label="Live camera preview"></video>
+                    <div class="stage__fx" aria-hidden="true"></div>
+                    <div class="stage__guide" id="frame-guide" aria-hidden="true"></div>
+                    <img class="stage__still" id="stage-still" alt="" aria-hidden="true">
+                    <div class="stage__hud" aria-hidden="true">
+                        <span class="hud-pill"><span class="rec-dot"></span><span id="shot-counter">Live</span></span>
+                    </div>
+                    <div class="countdown" id="countdown" aria-hidden="true">
+                        <span class="countdown__ring" id="countdown-ring"></span>
+                        <span class="countdown__num" id="countdown-num">3</span>
+                    </div>
+                    <div class="pose-cue" id="pose-cue" aria-hidden="true">
+                        <span class="pose-cue__title">Next pose</span>
+                        <span class="pose-cue__meta" id="pose-meta">Shot 2 of 4</span>
+                    </div>
+                    <div class="review-stage" id="review-stage" data-show="review" hidden>
+                        <div class="preview-core review-stage__core">
+                            <div class="preview-frame" id="review-frame">
+                                <canvas id="review-canvas" role="img" aria-label="Your strip. Choose a frame below to retake it."></canvas>
+                                <div class="preview-slots" id="review-slots"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage__toolbar" data-show="ready review">
+                        <fieldset class="chip-field">
+                            <legend class="sr-only">Filter</legend>
+                            <div class="chip-row" id="filter-list"></div>
+                        </fieldset>
+                    </div>
+                    <div class="stage__state" id="camera-loading" hidden>
+                        <span class="loader" aria-hidden="true"></span>
+                        <p>Starting the camera</p>
+                    </div>
+                    <div class="stage__state stage__state--error" id="camera-error" role="alert" hidden>
+                        <h3 class="display display--sm" id="camera-error-title">The camera did not start</h3>
+                        <p id="camera-error-text">Check that a camera is connected, then try again.</p>
+                        <div class="stage__state-actions">
+                            <button type="button" class="btn btn--primary btn--compact" id="camera-retry">
+                                <span>Try again</span>
+                                <span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-refresh"/></svg></span>
+                            </button>
+                            <button type="button" class="btn btn--secondary btn--compact" id="camera-upload">
+                                <svg class="icon" aria-hidden="true"><use href="#i-photo-up"/></svg>
+                                <span>Upload photos instead</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="booth__rail" aria-label="Strip and controls">
+                <div class="rail__head" data-reveal style="--i:1">
+                    <h2 class="display display--sm" id="booth-title" tabindex="-1">The Classic</h2>
+                    <p class="muted" id="booth-hint">Line up inside the frame, then press start.</p>
+                </div>
+
+                <div class="bezel rail__preview" data-show="ready countdown flash pose" data-reveal style="--i:2">
+                    <div class="bezel__core preview-core">
+                        <div class="preview-frame" id="preview-frame">
+                            <canvas id="preview-canvas" role="img" aria-label="Live preview of your strip"></canvas>
+                            <div class="preview-slots" id="preview-slots"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="chip-field rail__finish" data-show="review" data-reveal style="--i:2">
+                    <legend class="field-label">Finish</legend>
+                    <div class="theme-list theme-list--rail" id="booth-theme-list"></div>
+                </fieldset>
+
+                <div class="rail__actions" data-reveal style="--i:4">
+                    <button type="button" class="btn btn--primary" id="shoot-btn" data-show="ready">
+                        <span id="shoot-label">Start countdown</span>
+                        <span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-camera"/></svg></span>
+                    </button>
+                    <button type="button" class="btn btn--primary" id="finish-btn" data-show="review">
+                        <span>Looks good</span>
+                        <span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                    </button>
+                    <button type="button" class="btn btn--secondary" id="cancel-btn" data-show="countdown flash pose">
+                        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                        <span>Stop</span>
+                    </button>
+                    <div class="rail__row" data-show="ready review">
+                        <button type="button" class="btn btn--secondary btn--compact" id="upload-btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-photo-up"/></svg>
+                            <span>Upload</span>
+                        </button>
+                        <button type="button" class="btn btn--secondary btn--compact" id="retake-all-btn" data-show="review">
+                            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+                            <span>Retake all</span>
+                        </button>
+                        <button type="button" class="btn btn--ghost btn--compact" id="change-layout-btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg>
+                            <span>Layout</span>
+                        </button>
+                    </div>
+                    <p class="kbd-hint" aria-hidden="true"><kbd>Space</kbd> start or capture <kbd>Esc</kbd> stop <kbd>R</kbd> retake</p>
+                    <input type="file" id="upload-input" accept="image/*" multiple hidden>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Result -->
+        <section class="screen result" id="screen-result" aria-labelledby="result-title" hidden>
+            <div class="dispenser result__art" data-reveal style="--i:0">
+                <div class="dispenser__plate" aria-hidden="true">
+                    <span class="plate__text">Photos<br>delivered here</span>
+                    <svg class="icon plate__arrow"><use href="#i-down"/></svg>
+                </div>
+                <div class="dispenser__slot" aria-hidden="true">
+                    <span class="slot__led"></span>
+                    <span class="slot__mouth"></span>
+                </div>
+                <div class="dispenser__chute">
+                    <img id="result-image" alt="Your finished photo strip">
+                </div>
+            </div>
+            <div class="result__copy">
+                <p class="eyebrow eyebrow--pop" data-reveal style="--i:1">Printed</p>
+                <h2 class="display display--lg" id="result-title" tabindex="-1" data-reveal style="--i:2">Your strip is ready.</h2>
+                <p class="lede" id="result-meta" data-reveal style="--i:3">The Classic in Noir &amp; Gold, 600 by 1800 pixels at 300 DPI.</p>
+                <div class="result__actions" data-reveal style="--i:4">
+                    <button type="button" class="btn btn--primary" id="download-btn">
+                        <span>Download</span>
+                        <span class="btn__icon" aria-hidden="true"><svg class="icon"><use href="#i-download"/></svg></span>
+                    </button>
+                    <div class="rail__row">
+                        <button type="button" class="btn btn--secondary btn--compact" id="print-btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>
+                            <span>Print</span>
+                        </button>
+                        <button type="button" class="btn btn--secondary btn--compact" id="share-btn" hidden>
+                            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="rail__row">
+                        <button type="button" class="btn btn--ghost btn--compact" id="edit-btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+                            <span>Back to edit</span>
+                        </button>
+                        <button type="button" class="btn btn--ghost btn--compact" id="done-btn">
+                            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                            <span>Finish</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings sheet (staff) -->
+    <dialog class="sheet" id="settings" aria-labelledby="settings-title">
+        <form method="dialog" class="sheet__form" id="settings-form">
+            <div class="sheet__head">
+                <h2 class="display display--sm" id="settings-title">Settings</h2>
+                <button type="submit" class="icon-btn" id="settings-close" aria-label="Close settings">
+                    <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="set-title">Caption (optional)</label>
+                <input class="input" type="text" id="set-title" maxlength="48" placeholder="e.g. Sarah &amp; Tom" autocomplete="off" spellcheck="false">
+                <p class="field-help">A short line printed at the bottom of every strip. Leave empty for none.</p>
+            </div>
+            <div class="field field--switch">
+                <label class="field-label" for="set-showdate">Print date</label>
+                <input class="switch" type="checkbox" id="set-showdate" role="switch">
+            </div>
+            <div class="field">
+                <label class="field-label" for="set-date">Date text</label>
+                <input class="input" type="text" id="set-date" maxlength="40" autocomplete="off" spellcheck="false">
+                <p class="field-help">Leave empty to print today's date.</p>
+            </div>
+
+            <fieldset class="field">
+                <legend class="field-label">Countdown</legend>
+                <div class="segmented" id="countdown-options">
+                    <label><input type="radio" name="countdown" value="3"><span>3 s</span></label>
+                    <label><input type="radio" name="countdown" value="5"><span>5 s</span></label>
+                    <label><input type="radio" name="countdown" value="10"><span>10 s</span></label>
+                </div>
+            </fieldset>
+
+            <div class="field field--switch">
+                <label class="field-label" for="set-mirror">Mirror camera</label>
+                <input class="switch" type="checkbox" id="set-mirror" role="switch">
+            </div>
+            <div class="field field--switch">
+                <label class="field-label" for="set-sound">Countdown sound</label>
+                <input class="switch" type="checkbox" id="set-sound" role="switch">
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="set-camera">Camera</label>
+                <select class="input" id="set-camera">
+                    <option value="">Default camera</option>
+                </select>
+                <p class="field-help" id="camera-help">Camera names appear after access is allowed.</p>
+            </div>
+
+            <div class="field">
+                <label class="field-label" for="set-idle">Start over after inactivity</label>
+                <select class="input" id="set-idle">
+                    <option value="30">30 seconds</option>
+                    <option value="60">1 minute</option>
+                    <option value="120">2 minutes</option>
+                    <option value="300">5 minutes</option>
+                </select>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Overlays -->
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="idle-hint" id="idle-hint" hidden>Starting over in <span id="idle-seconds">10</span>s</div>
+    <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+    <p class="sr-only" id="sr-live" aria-live="assertive" aria-atomic="true"></p>
+
+    <!-- Print-only sheet -->
+    <div class="print-sheet" id="print-sheet" aria-hidden="true">
+        <img id="print-image" alt="">
+    </div>
+
+    <canvas id="export-canvas" hidden></canvas>
+</body>
+</html>

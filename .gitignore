@@ -1,0 +1,18 @@
+
+# --- added for GitHub push ---
+node_modules/
+.DS_Store
+.env
+.env.*
+!.env.example
+.playwright-mcp/
+graphify-out/
+dist/
+.next/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.data/
+*.key
+*.pem

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Booth</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Section: Interactive Zone -->
+        <main class="interactive-zone glass-panel">
+            <header>
+                <h1>Photo Booth</h1>
+                <p>Capture or upload 3 photos to create a strip.</p>
+            </header>
+            
+            <div class="camera-wrapper">
+                <div class="camera-container">
+                    <video id="webcam" autoplay playsinline webkit-playsinline muted></video>
+                    <div class="camera-overlay" id="camera-overlay" style="display: none;">
+                        <p>Camera permission denied or unavailable.</p>
+                    </div>
+                </div>
+
+                <!-- Review / Retake modal (pops up when photo taken/uploaded) -->
+                <div id="review-modal" class="review-modal glass-panel" style="display: none;">
+                    <img id="review-image" src="" alt="Review">
+                    <div class="review-controls">
+                        <button id="accept-btn" class="primary-btn">Keep</button>
+                        <button id="retake-btn" class="secondary-btn text-danger">Retake</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="capture-btn" class="primary-btn">Capture Photo</button>
+                <div class="upload-wrapper">
+                    <label for="upload-input" class="secondary-btn" id="upload-label">Upload Photo</label>
+                    <input type="file" id="upload-input" accept="image/*">
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Section: Strip Preview -->
+        <aside class="preview-zone glass-panel">
+            <div class="template-selector">
+                <label for="template-select">Theme:</label>
+                <select id="template-select">
+                    <option value="classic">Classic White</option>
+                    <option value="dark">Dark Mode</option>
+                    <option value="blueprint">Blueprint</option>
+                </select>
+            </div>
+
+            <div class="strip-container" id="strip-container">
+                <div class="photo-strip classic" id="photo-strip">
+                    <div class="photo-slot" data-index="0"></div>
+                    <div class="photo-slot" data-index="1"></div>
+                    <div class="photo-slot" data-index="2"></div>
+                </div>
+            </div>
+
+            <div class="export-controls">
+                <button id="download-btn" class="primary-btn" disabled>Download Strip</button>
+                <button id="print-btn" class="secondary-btn" disabled>Print Strip</button>
+                <button id="reset-btn" class="secondary-btn text-danger">Start Over</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Hidden canvas for generating the final image -->
+    <canvas id="export-canvas" style="display: none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>

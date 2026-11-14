@@ -1,0 +1,301 @@
+:root {
+    --bg-color: #f5f5f7;
+    --text-color: #1d1d1f;
+    --primary-color: #0066cc;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    --squircle-radius: 16px;
+    --slot-radius: 8px;
+    
+    --strip-classic-bg: #ffffff;
+    --strip-classic-border: #e5e5ea;
+    
+    --strip-dark-bg: #1c1c1e;
+    --strip-dark-border: #3a3a3c;
+    
+    --strip-blueprint-bg: #003366;
+    --strip-blueprint-border: #0055a4;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    max-width: 1000px;
+    width: 100%;
+    height: 90vh;
+    max-height: 800px;
+}
+
+@media (max-width: 800px) {
+    .app-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: none;
+    }
+}
+
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--squircle-radius);
+    box-shadow: var(--glass-shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 15px;
+    color: #86868b;
+}
+
+.camera-wrapper {
+    position: relative;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+}
+
+.camera-container {
+    flex-grow: 1;
+    position: relative;
+    border-radius: var(--squircle-radius);
+    overflow: hidden;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror webcam */
+}
+
+.camera-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+button, .secondary-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    display: inline-block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    flex: 1;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background-color: #0055b3;
+}
+
+.primary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #99c2eb;
+}
+
+.secondary-btn {
+    background-color: rgba(255, 255, 255, 0.8);
+    color: var(--text-color);
+    flex: 1;
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 1);
+}
+
+.secondary-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.text-danger {
+    color: #ff3b30 !important;
+}
+
+.upload-wrapper {
+    flex: 1;
+    display: flex;
+}
+.upload-wrapper .secondary-btn {
+    width: 100%;
+}
+#upload-input {
+    display: none;
+}
+
+/* Review Modal (Overlay inside the main panel) */
+.review-modal {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 10;
+    justify-content: space-between;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.85); /* Slightly more opaque glass for review */
+}
+
+#review-image {
+    width: 100%;
+    height: calc(100% - 60px);
+    object-fit: cover;
+    border-radius: calc(var(--squircle-radius) - 8px);
+    margin-bottom: 16px;
+    background-color: #000;
+}
+
+.review-controls {
+    display: flex;
+    gap: 12px;
+}
+
+/* Right Side - Strip Preview */
+.preview-zone {
+    align-items: center;
+}
+
+.template-selector {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.template-selector select {
+    font-family: inherit;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-color);
+    outline: none;
+}
+
+.strip-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 24px;
+    overflow-y: auto;
+}
+
+.photo-strip {
+    width: 160px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.photo-slot {
+    width: 100%;
+    aspect-ratio: 3 / 2; /* Landscape photos */
+    border-radius: var(--slot-radius);
+    background-color: rgba(0,0,0,0.05);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Themes */
+.photo-strip.classic {
+    background-color: var(--strip-classic-bg);
+    border: 1px solid var(--strip-classic-border);
+}
+
+.photo-strip.dark {
+    background-color: var(--strip-dark-bg);
+    border: 1px solid var(--strip-dark-border);
+}
+
+.photo-strip.dark .photo-slot {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.photo-strip.blueprint {
+    background-color: var(--strip-blueprint-bg);
+    border: 1px solid var(--strip-blueprint-border);
+}
+
+.photo-strip.blueprint .photo-slot {
+    border: 2px dashed rgba(255,255,255,0.5);
+    background-color: rgba(255,255,255,0.05);
+}
+
+.export-controls {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
